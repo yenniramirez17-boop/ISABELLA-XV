@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 15 Años - Isabella Ramírez Gómez</title>
+    <!-- Google Fonts para Tipografía Elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcfaf7;
+            --primary-deep: #4a000b; /* Vino tinto profundo */
+            --primary-red: #800016;  /* Rojo elegante */
+            --accent-gold: #c5a059;  /* Dorado lujoso */
+            --text-dark: #2c2523;
+            --text-light: #6e6562;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Música de fondo - bienvenida */
+        .music-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(74, 0, 11, 0.98);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: opacity 1s ease;
+        }
+
+        .music-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .music-overlay h2 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .music-overlay p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: white;
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+
+        .enter-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-deep);
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+        }
+
+        /* Contenedor Principal (Efecto Pase de Invitación) */
+        .main-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            position: relative;
+            border-left: 1px solid rgba(197, 160, 89, 0.2);
+            border-right: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        /* Marcos y Ornamentos Comunes */
+        .ornament-top {
+            padding-top: 40px;
+            position: relative;
+        }
+        
+        .ornament-top::before {
+            content: "✦  ✧  ✦";
+            color: var(--accent-gold);
+            letter-spacing: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Sección Portada */
+        header {
+            padding: 40px 20px;
+        }
+
+        .title-mis15 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4rem;
+            color: var(--primary-deep);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .quinceanera-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* Cuenta Regresiva */
+        .countdown-container {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary-red));
+            color: white;
+            padding: 20px;
+            margin: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(74, 0, 11, 0.15);
+        }
+
+        .countdown-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .time-box .num {
+            font-size: 2rem;
+            font-weight: 300;
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .time-box .label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* Sección Frase */
+        .phrase-section {
+            padding: 40px 30px;
+            background-color: rgba(74, 0, 11, 0.02);
+            position: relative;
+        }
+
+        .phrase-text {
+            font-style: italic;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .phrase-author {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            color: var(--accent-gold);
+        }
+
+        /* Sección Cronograma */
+        .itinerary-section {
+            padding: 50px 30px;
+        }
+
+        .section-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3rem;
+            color: var(--primary-deep);
+            margin-bottom: 30px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            text-align: left;
+            border-left: 1px dashed var(--accent-gold);
+            margin: 0 15px;
+        }
+
+        .timeline-event {
+            position: relative;
+            margin-bottom: 35px;
+            padding-left: 15px;
+        }
+
+        .timeline-event::before {
+            content: "";
+            position: absolute;
+            left: -21px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-red);
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .event-time {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            color: var(--primary-deep);
+            margin: 2px 0 5px 0;
+        }
+
+        .event-desc {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* Detalles Informativos (Ubicación, Vestimenta, Regalos) */
+        .card-details {
+            margin: 30px 20px;
+            padding: 30px 20px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .card-details h3 {
+            font-size: 1.6rem;
+            color: var(--primary-deep);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-details p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-action {
+            display: inline-block;
+            background-color: var(--primary-deep);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(74, 0, 11, 0.2);
+        }
+
+        .btn-action:hover {
+            background-color: var(--primary-red);
+        }
+
+        /* Código de Vestimenta */
+        .dress-code-box {
+            background-color: #4a000b;
+            color: white;
+            padding: 35px 20px;
+            margin: 40px 0;
+        }
+
+        .dress-code-box h3 {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .dress-tag {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .dress-details {
+            display: flex;
+            justify-content: space-around;
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+            padding-top: 20px;
+        }
+
+        .dress-gender strong {
+            display: block;
+            color: var(--accent-gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        /* RSVP */
+        .rsvp-section {
+            padding: 40px 20px 60px 20px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
+        /* Ocultar reproductor de YouTube real */
+        #music-player {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        footer {
+            padding-bottom: 40px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de bienvenida interactiva para activar música obligatoria -->
+    <div class="music-overlay" id="overlay">
+        <h2>Isabella Ramírez Gómez</h2>
+        <p>Mis Quince Años</p>
+        <button class="enter-btn" onclick="startInvitation()">Abrir Invitación</button>
+    </div>
+
+    <!-- Reproductor en segundo plano (YouTube Iframe API Player) -->
+    <div id="music-player">
+        <div id="yt-player"></div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="ornament-top"></div>
+
+        <!-- Portada -->
+        <header>
+            <h1 class="title-mis15">Mis 15 Años</h1>
+            <h2 class="quinceanera-name">Isabella Ramírez</h2>
+        </header>
+
+        <!-- Cuenta Regresiva -->
+        <section class="countdown-container">
+            <div class="countdown-title">Falta Muy Poco</div>
+            <div class="timer">
+                <div class="time-box"><span class="num" id="days">00</span><span class="label">Días</span></div>
+                <div class="time-box"><span class="num" id="hours">00</span><span class="label">Horas</span></div>
+                <div class="time-box"><span class="num" id="minutes">00</span><span class="label">Min.</span></div>
+                <div class="time-box"><span class="num" id="seconds">00</span><span class="label">Seg.</span></div>
+            </div>
+        </section>
+
+        <!-- Frase de Bienvenida -->
+        <section class="phrase-section">
+            <p class="phrase-text">
+                "Con mucha alegría te invito a celebrar mis 15 años, un momento muy especial en mi vida que quiero compartir contigo y crear recuerdos inolvidables."
+            </p>
+            <p class="phrase-author">— Isabella</p>
+        </section>
+
+        <!-- Cronograma del Evento -->
+        <section class="itinerary-section">
+            <h3 class="section-title">Cronograma</h3>
+            <div class="timeline">
+                <div class="timeline-event">
+                    <span class="event-time">7:00 PM</span>
+                    <h4 class="event-title">Recepción de Invitados</h4>
+                    <p class="event-desc">Bienvenida en las lujosas instalaciones del hotel.</p>
+                </div>
+                <div class="timeline-event">
+                    <span class="event-time">8:30 PM</span>
+                    <h4 class="event-title">Protocolo y Vals Mágico</h4>
+                    <p class="event-desc">El tradicional baile de gala junto a mi corte de honor.</p>
+                </div>
+                <div class="timeline-event">
+                    <span class="event-time">9:30 PM</span>
+                    <h4 class="event-title">Cena de Gala</h4>
+                    <p class="event-desc">Un banquete especial preparado para celebrar juntos.</p>
+                </div>
+                <div class="timeline-event">
+                    <span class="event-time">10:30 PM</span>
+                    <h4 class="event-title">Apertura de Pista</h4>
+                    <p class="event-desc">¡A bailar y disfrutar de una noche inolvidable!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicación -->
+        <section class="card-details">
+            <h3>Lugar del Evento</h3>
+            <p><strong>Hotel Corales de Indias</strong><br>Cra. 1 #62-198, Cartagena de Indias, Bolívar</p>
+            <a href="https://maps.google.com/?q=Hotel+Corales+de+Indias+Cartagena" target="_blank" class="btn-action">Ver en Google Maps</a>
+        </section>
+
+        <!-- Código de Vestimenta -->
+        <section class="dress-code-box">
+            <h3>Código de Vestimenta</h3>
+            <div class="dress-tag">Formal Elegante</div>
+            <div class="dress-details">
+                <div class="dress-gender">
+                    <strong>Mujeres</strong>
+                    Vestido Largo
+                </div>
+                <div class="dress-gender">
+                    <strong>Hombres</strong>
+                    Traje Formal
+                </div>
+            </div>
+        </section>
+
+        <!-- Mesa de Regalos -->
+        <section class="card-details">
+            <h3>Mesa de Regalos</h3>
+            <p>Tu presencia es mi mejor regalo, pero si deseas tener un detalle conmigo, contaremos con:</p>
+            <p style="font-size: 1.3rem; font-weight: 600; color: var(--primary-red);"><span style="font-size: 1.6rem;">✉️</span> Lluvia de Sobres</p>
+        </section>
+
+        <!-- Confirmación de Asistencia -->
+        <section class="rsvp-section">
+            <h3 class="section-title" style="font-size: 2.5rem; margin-bottom: 15px;">Confirma tu Asistencia</h3>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--text-light);">Por favor confírmame tu asistencia haciendo clic en el siguiente botón:</p>
+            <a href="https://wa.me/573165817084?text=Hola%20Isabella,%20confirmo%20mi%20asistencia%20a%20tus%2015%20a%C3%B1os." target="_blank" class="whatsapp-btn">
+                Confirmar por WhatsApp
+            </a>
+        </section>
+
+        <footer>
+            <p>© 2026 Isabella Ramírez Gómez • Mis 15 Años</p>
+        </footer>
+    </div>
+
+    <!-- Scripts para Cuenta Regresiva y Control de Audio -->
+    <script>
+        // Cargar reproductor de YouTube de manera asíncrona para autoplay obligado tras interacción
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                height: '1',
+                width: '1',
+                videoId: 'NZGHXy1IAHM',
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'loop': 1,
+                    'playlist': 'NZGHXy1IAHM'
+                }
+            });
+        }
+
+        function startInvitation() {
+            document.getElementById('overlay').classList.add('hidden');
+            if (player && typeof player.playVideo === 'function') {
+                player.playVideo();
+            }
+        }
+
+        // Cuenta regresiva para el 24 de Julio de 2026 19:00:00
+        const eventDate = new Date('July 24, 2026 19:00:00').getTime();
+
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+        }, 1000);
+    </script>
+</body>
+</html>
